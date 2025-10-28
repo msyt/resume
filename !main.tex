@@ -1,0 +1,169 @@
+\documentclass{article}
+ \usepackage[left=1.25cm, right=1.25cm, top=0.6cm, bottom=0.6cm]{geometry}
+% \usepackage[cm]{fullpage}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\hypersetup{breaklinks=true,%
+pagecolor=white,%
+colorlinks=true,%
+linkcolor=cyan,%
+urlcolor=MyDarkBlue}
+
+\definecolor{MyDarkBlue}{rgb}{0,0.0,0.45}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Formatting parameters  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newlength{\tabin}
+\setlength{\tabin}{1em}
+\newlength{\secsep}
+\setlength{\secsep}{0.1cm}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{0in}
+\setlength{\itemsep}{0in}
+\setlength{\topsep}{0in}
+\setlength{\tabcolsep}{0in}
+
+\renewcommand{\normalsize}{\fontsize{9pt}{12pt}\selectfont}
+\renewcommand{\tiny}{\fontsize{9pt}{12pt}\selectfont}
+
+\definecolor{contactgray}{gray}{0.3}
+\pagestyle{empty}
+\usepackage{fontawesome}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Template Definitions  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\lineunder}{\vspace*{-8pt} \\ \hspace*{-6pt} \hrulefill \\ \vspace*{-15pt}}
+\newcommand{\name}[1]{\begin{center}\textsc{\Huge#1}\\\end{center}}
+\newcommand{\program}[1]{\begin{center}\tiny\textsc{#1}\end{center}}
+\newcommand{\contact}[1]{\begin{center}\color{contactgray}{\small#1}\end{center}}
+
+\newenvironment{tabbedsection}[1]{
+  \begin{list}{}{
+      \setlength{\itemsep}{0pt}
+      \setlength{\labelsep}{0pt}
+      \setlength{\labelwidth}{0pt}
+      \setlength{\leftmargin}{\tabin}
+      \setlength{\rightmargin}{\tabin}
+      \setlength{\listparindent}{0pt}
+      \setlength{\parsep}{0pt}
+      \setlength{\parskip}{0pt}
+      \setlength{\partopsep}{0pt}
+      \setlength{\topsep}{#1}
+    }
+  \item[]
+}{\end{list}}
+
+\newenvironment{nospacetabbing}{
+    \begin{tabbing}
+}{\end{tabbing}\vspace{-1.2em}}
+
+\newenvironment{resume_header}{}{\vspace{0pt}}
+
+
+\newenvironment{resume_section}[1]{
+  \filbreak
+  \vspace{0em}
+  \textsc{\large#1}
+  \lineunder
+  \vspace{-0.3em}
+  \begin{tabbedsection}{\secsep}
+}{\end{tabbedsection}}
+
+\newenvironment{resume_subsection}[2][]{
+  {\tiny\textbf{#2}} \hfill {\footnotesize #1}
+
+  \begin{tabbedsection}{0.03cm}
+}{\end{tabbedsection}}
+
+\newenvironment{resume_subsection_single_line}[2][]{
+  {\tiny\textbf{#2}} \hfill {\footnotesize #1} \\
+}{}
+
+\newenvironment{resume_subsection_single_line_end}[2][]{
+  {\tiny\textbf{#2}} \hfill {\footnotesize #1} %
+}{}
+
+\newenvironment{resume_education}[4][]{
+  {\tiny\textbf{#2}} \hfill {\footnotesize #1}\\
+  #3 \hfill{} #4%
+
+  \begin{tabbedsection}{0.03cm}
+}{\end{tabbedsection}}
+
+\newenvironment{resume_education_dual}[6][]{
+  {\tiny\textbf{#2}} \hfill {\footnotesize #1}\\
+  #3 \hfill{} #4\\
+  #5 \hfill{} #6%
+
+  \begin{tabbedsection}{0.03cm}
+}{\end{tabbedsection}}
+
+\newenvironment{resume_education_single_line}[4][]{
+  {\tiny\textbf{#2}} \hfill {\footnotesize #1}\\
+  #3 \hfill{} #4%
+}{}
+
+\newenvironment{subitems}{
+  \renewcommand{\labelitemi}{-}
+  \begin{itemize}
+      \setlength{\labelsep}{0.5em}
+      \setlength{\itemsep}{0pt}
+}{\end{itemize}}
+
+\newenvironment{resume_experience}[4]{
+  \vspace{\secsep}
+  % \textbf{#1} {\hspace*{0.25em}\footnotesize\textit{#3}}\\
+  {\tiny\textbf{#1}} \hfill {\footnotesize #3}\\
+  \indent {\small #2 } \hfill {\footnotesize#4}%
+
+  \begin{tabbedsection}{0pt}
+  \begin{subitems}
+}{\end{subitems}\end{tabbedsection}}
+
+
+\newenvironment{resume_experience_additional_role}[4]{
+  \indent {\small #2} \hfill {\footnotesize#3 #4}
+
+  \begin{tabbedsection}{0pt}
+  \begin{subitems}
+}{\end{subitems}\end{tabbedsection}}
+
+\newenvironment{resume_experience3}[2]{
+  \vspace{\secsep}
+  {\tiny\textbf{#1}} \hfill {\footnotesize #2}
+
+  \begin{tabbedsection}{0pt}
+  \begin{subitems}
+}{\end{subitems}\end{tabbedsection}}
+
+\newenvironment{resume_research}[3]{
+  \vspace{\secsep}
+  % \textbf{#1} {\hspace*{0.25em}\footnotesize\textit{#3}}\\
+  {\tiny\textbf{#1}} \hfill {\footnotesize#3} \\
+  \indent {\small #2 } %
+  \begin{tabbedsection}{0pt}
+  \begin{subitems}
+}{\end{subitems}\end{tabbedsection}}
+
+\newenvironment{resume_project}[2]{
+  \vspace{\secsep}
+  % \textbf{#1} {\hspace*{0.25em}\footnotesize\textit{#3}}\\
+  {\tiny\textbf{#1}}  \hfill {\footnotesize#2}%
+
+}{}
+
+\begin{document}
+
+\input{header}
+\input{education}
+\input{research}
+\input{experience}
+\input{achievement}
+\input{skills}
+
+\end{document}
