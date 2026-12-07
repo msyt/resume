@@ -67,10 +67,10 @@ urlcolor=MyDarkBlue}
 
 \newenvironment{resume_section}[1]{
   \filbreak
-  \vspace{0em}
+  \vspace{0.5em}
   \textsc{\large#1}
   \lineunder
-  \vspace{-0.3em}
+  \vspace{0em}
   \begin{tabbedsection}{\secsep}
 }{\end{tabbedsection}}
 
@@ -116,9 +116,7 @@ urlcolor=MyDarkBlue}
 
 \newenvironment{resume_experience}[4]{
   \vspace{\secsep}
-  % \textbf{#1} {\hspace*{0.25em}\footnotesize\textit{#3}}\\
-  {\tiny\textbf{#1}} \hfill {\footnotesize #3}\\
-  \indent {\small #2 } \hfill {\footnotesize#4}%
+  {\tiny\textbf{#1}} \hspace*{0.4em} {\small #2} \hfill {\footnotesize #4} \vspace{2pt}% 
 
   \begin{tabbedsection}{0pt}
   \begin{subitems}
